@@ -13,7 +13,7 @@
 
 ### 📂 Proyectos y Laboratorios Documentados
 *(Próximamente iré subiendo aquí los reportes de mis prácticas)*
-1. **[En progreso] Análisis de tráfico de red con Wireshark** – Identificación de protocolos y detección de anomalías.
+1. **[Diseño y Segmentación Segura de una Red LAN](./proyecto-1-diseno-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
 2. **[Próximamente] Auditoría básica de permisos y logs en Linux** – Filtrado de eventos sospechosos desde terminal.
 3. **[Próximamente] Consultas SQL para investigación de incidentes** – Búsqueda de intentos de acceso no autorizados.
 
