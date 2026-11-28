@@ -5,7 +5,7 @@ Diseño de una arquitectura de red de área local (LAN) orientada a proteger los
 
 ## 🗺️ Topología de Red Implementada
 
-![Topología de Red LAN](topologia-red-lan.png)
+![Topología de Red LAN](Topologia-red-lan.png)
 
 ## 🔒 Controles y Arquitectura de Seguridad Aplicados
 
