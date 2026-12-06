@@ -13,7 +13,7 @@
 
 1. **[Diseño y Segmentación Segura de una Red LAN](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/beba560ffb8961cf97d21c04842693d8b4900d91/proyecto-1-dise%C3%B1o-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
 2. **[Análisis de Incidente DoS (ICMP Flood) bajo el Marco NIST](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/30d0ff2e5bcd61af5c616687e51ca373bdda1ebc/proyecto-2-analisis-incidente-dos-nist.md)** – Investigación de causa raíz, endurecimiento de reglas de firewall y plan de respuesta a incidentes.
-
+3. **[Detección de Ataque TCP SYN Flood en Wireshark](/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-3-deteccion-syn-flood-wireshark.md)** – Análisis de captura de paquetes, identificación de IP maliciosa, diagnóstico de errores HTTP 504 y medidas de mitigación.
 ---
 
 ### 📫 Contacto
