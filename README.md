@@ -6,8 +6,6 @@
 
 ### 🛠️ Habilidades y Herramientas en Práctica
 * **Redes y Protocolos:** TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y seguridad inalámbrica (WPA2/WPA3).
-* **Sistemas y Datos:** Línea de comandos en Linux y consultas SQL para filtrado y análisis de registros (logs).
-* **Seguridad y Monitoreo:** Fundamentos de SIEM, análisis de paquetes (Wireshark), gestión de vulnerabilidades y marco NIST.
 
 ---
 
