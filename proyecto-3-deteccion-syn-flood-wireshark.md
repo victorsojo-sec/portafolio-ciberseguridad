@@ -1,3 +1,24 @@
+### 3. Evidencia de Impacto en Usuarios Legítimos
+* **Tráfico normal previo:** Clientes legítimos como `198.51.100.23` y `198.51.100.14` completaban el saludo de tres vías y recibían respuestas `HTTP/1.1 200 OK`.
+* **Degradación del servicio:** Una vez saturada la cola del servidor por la inundación `SYN`, las peticiones de usuarios legítimos posteriores (`198.51.100.5`, `.16`, `.7`, `.22`, `.9`) fueron rechazadas mediante paquetes **`[RST, ACK]`** o fallaron con errores **`HTTP/1.1 504 Gateway Time-out`**.
+
+### 📊 Muestra del Registro de Paquetes Capturados
+
+| Estado | No. | Tiempo (s) | IP Origen | IP Destino | Protocolo | Información del Paquete |
+| :--- | :---: | :---: | :--- | :--- | :---: | :--- |
+| 🟢 Normal | 47 | 3.144521 | `198.51.100.23` | `192.0.2.1` | TCP | `42584 -> 443 [SYN] Seq=0` |
+| 🟢 Normal | 48 | 3.195755 | `192.0.2.1` | `198.51.100.23` | TCP | `443 -> 42584 [SYN, ACK] Seq=0` |
+| 🟢 Normal | 49 | 3.246989 | `198.51.100.23` | `192.0.2.1` | TCP | `42584 -> 443 [ACK] Seq=1` |
+| 🟢 Normal | 50 | 3.298223 | `198.51.100.23` | `192.0.2.1` | HTTP | `GET /sales.html HTTP/1.1` |
+| 🟢 Normal | 51 | 3.349457 | `192.0.2.1` | `198.51.100.23` | HTTP | `HTTP/1.1 200 OK (text/html)` |
+| 🔴 Ataque | 52 | 3.390692 | `203.0.113.0` | `192.0.2.1` | TCP | `54770 -> 443 [SYN] Seq=0` *(Inicio de ráfaga de 140 SYN)* |
+| 🔴 Ataque | 57 | 3.664863 | `203.0.113.0` | `192.0.2.1` | TCP | `54770 -> 443 [SYN] Seq=0` |
+| 🟡 Fallo | 73 | 6.230548 | `192.0.2.1` | `198.51.100.16` | TCP | `443 -> 32641 [RST, ACK] Seq=0` |
+| 🟡 Fallo | 77 | 7.330577 | `192.0.2.1` | `198.51.100.5` | HTTP | `HTTP/1.1 504 Gateway Time-out` |
+
+---
+
+## 🛡️ Recomendaciones de Mitigación
 # 🛡️ Análisis de Tráfico de Red: Detección de Ataque TCP SYN Flood en Wireshark
 
 ## 📌 Contexto del Escenario (El Problema)
