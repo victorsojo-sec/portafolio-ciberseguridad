@@ -1,4 +1,4 @@
-### 3. Evidencia de Impacto en Usuarios Legítimos
+### Evidencia de Impacto en Usuarios Legítimos
 * **Tráfico normal previo:** Clientes legítimos como `198.51.100.23` y `198.51.100.14` completaban el saludo de tres vías y recibían respuestas `HTTP/1.1 200 OK`.
 * **Degradación del servicio:** Una vez saturada la cola del servidor por la inundación `SYN`, las peticiones de usuarios legítimos posteriores (`198.51.100.5`, `.16`, `.7`, `.22`, `.9`) fueron rechazadas mediante paquetes **`[RST, ACK]`** o fallaron con errores **`HTTP/1.1 504 Gateway Time-out`**.
 
