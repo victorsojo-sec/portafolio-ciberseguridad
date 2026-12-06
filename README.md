@@ -11,7 +11,7 @@
 
 ### 📂 Proyectos y Laboratorios Documentados
 
-1. **[Diseño y Segmentación Segura de una Red LAN](/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-1-dise%C3%B1o-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
+1. **[Diseño y Segmentación Segura de una Red LAN](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/beba560ffb8961cf97d21c04842693d8b4900d91/proyecto-1-dise%C3%B1o-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
 2. **[Análisis de Incidente DoS (ICMP Flood) bajo el Marco NIST](/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-2-analisis-incidente-dos-nist.md)** – Investigación de causa raíz, endurecimiento de reglas de firewall y plan de respuesta a incidentes.
 
 ---
