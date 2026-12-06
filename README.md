@@ -10,10 +10,9 @@
 ---
 
 ### 📂 Proyectos y Laboratorios Documentados
-*(Próximamente iré subiendo aquí los reportes de mis prácticas)*
-1. **[Diseño y Segmentación Segura de una Red LAN](./proyecto-1-diseño-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
-2. **[Próximamente] Auditoría básica de permisos y logs en Linux** – Filtrado de eventos sospechosos desde terminal.
-3. **[Próximamente] Consultas SQL para investigación de incidentes** – Búsqueda de intentos de acceso no autorizados.
+
+1. **[Diseño y Segmentación Segura de una Red LAN](/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-1-dise%C3%B1o-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
+2. **[Análisis de Incidente DoS (ICMP Flood) bajo el Marco NIST](/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-2-analisis-incidente-dos-nist.md)** – Investigación de causa raíz, endurecimiento de reglas de firewall y plan de respuesta a incidentes.
 
 ---
 
