@@ -56,3 +56,7 @@ Al verificar con `ls -l`, confirmé que el directorio `drafts` quedó con permis
 
 ## Resumen
 A través de este ejercicio práctico en Linux, consolidé el uso de `ls -l` y `ls -la` para auditar cadenas de permisos de 10 caracteres, identificar archivos ocultos y detectar configuraciones de acceso inseguras. Mediante el comando `chmod` con notación simbólica (`u`, `g`, `o` y los operadores `+` / `-`), apliqué el principio de mínimo privilegio tanto en archivos regulares y ocultos como en directorios confidenciales, asegurando que cada recurso sea accesible únicamente por los usuarios autorizados.
+
+---
+
+[← Volver al Portafolio Principal](./README.md)
