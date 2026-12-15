@@ -24,3 +24,4 @@
 
 ### 📫 Contacto
 * **LinkedIn:** [linkedin.com/in/victor-sojo-0915b834b](https://www.linkedin.com/in/victor-sojo-0915b834b/)
+* **Correo:** [victorsojo700@gmail.com](mailto:victorsojo700@gmail.com)
