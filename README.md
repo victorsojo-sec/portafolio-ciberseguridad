@@ -14,7 +14,7 @@
 
 ### 📂 Proyectos y Laboratorios Documentados
 
-1. **[Diseño y Segmentación Segura de una Red LAN](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-1-diseno-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
+1. **[Diseño y Segmentación Segura de una Red LAN](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/991d0436e85ccd6b0c54ca7b18e7b45921034615/proyecto-1-dise%C3%B1o-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
 2. **[Análisis de Incidente DoS (ICMP Flood) bajo el Marco NIST](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-2-analisis-incidente-dos-nist.md)** – Investigación de causa raíz, endurecimiento de reglas de firewall y plan de respuesta a incidentes.
 3. **[Detección de Ataque TCP SYN Flood en Wireshark](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-3-deteccion-syn-flood-wireshark.md)** – Análisis de captura de paquetes, identificación de IP maliciosa, diagnóstico de errores HTTP 504 y medidas de mitigación.
 4. **[Detección de Tráfico HTTP sin Cifrar y Ataque On-Path con tcpdump](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/main/proyecto-4-analisis-trafico-http-on-path-tcpdump.md)** – Análisis de captura `tcpdump`, reconstrucción de consultas DNS, diagnóstico de exposición en puerto 80 y controles de mitigación.
