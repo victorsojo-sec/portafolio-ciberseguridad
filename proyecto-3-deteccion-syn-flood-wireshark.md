@@ -46,3 +46,7 @@ Al recibir cientos de solicitudes `SYN` desde `203.0.113.0` que nunca devuelven 
 * **Activar SYN Cookies:** Permitir que el servidor gestione solicitudes `SYN` sin reservar recursos de memoria hasta que el cliente complete el tercer paso (`ACK`).
 * **Limitación de tasa en el cortafuegos:** Configurar reglas en el firewall para bloquear o restringir direcciones IP que envíen un número excesivo de paquetes `SYN` por segundo.
 * **Ajuste de tiempos de espera (*SYN Backlog*):** Reducir el tiempo que el servidor mantiene en espera una conexión semiabierta antes de descartarla.
+
+---
+
+[← Volver al Portafolio Principal](./README.md)
