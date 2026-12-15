@@ -33,3 +33,7 @@ Para proteger la comunicación en tránsito y defender los accesos web contra at
 * **Autenticación Multifactor (MFA):** Exigir un segundo factor de verificación para impedir el acceso no autorizado incluso si una contraseña resulta comprometida o adivinada.
 * **Políticas de contraseñas robustas:** Imponer longitud mínima, complejidad de caracteres, rotación periódica y prohibición de reutilización de claves.
 * **Protección contra fuerza bruta automatizada:** Configurar bloqueo temporal de cuentas tras múltiples intentos fallidos de inicio de sesión e implementar desafíos **CAPTCHA** para frenar bots.
+
+---
+
+[← Volver al Portafolio Principal](./README.md)
