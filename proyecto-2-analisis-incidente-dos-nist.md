@@ -45,3 +45,7 @@ Para reducir el tiempo de detección ante futuros eventos anómalos:
 
 ## 💡 Lecciones Aprendidas
 Un cortafuegos perimetral sin una línea base de endurecimiento (*hardening*) expone la disponibilidad de toda la red ante ataques volumétricos básicos. Combinar reglas restrictivas de filtrado, monitoreo continuo de registros y un *playbook* actualizado permite contener incidentes de denegación de servicio en minutos.
+
+---
+
+[← Volver al Portafolio Principal](./README.md)
