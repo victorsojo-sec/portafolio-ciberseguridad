@@ -22,3 +22,7 @@ Diseño de una arquitectura de red de área local (LAN) orientada a proteger los
 * Configurar listas de control de acceso (ACL) estrictas en ambos firewalls bajo el **principio de menor privilegio**, cerrando todos los puertos innecesarios.
 * Implementar **VLANs** en el Switch para separar el tráfico administrativo del tráfico de usuarios e invitados.
 * Habilitar cifrado **WPA3** y autenticación robusta en el punto de acceso inalámbrico.
+
+---
+
+[← Volver al Portafolio Principal](./README.md)
