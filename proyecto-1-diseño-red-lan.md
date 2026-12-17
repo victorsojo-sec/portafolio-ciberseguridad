@@ -1,28 +1,39 @@
-# 🛡️ Proyecto 1: Diseño y Segmentación Segura de una Red de Área Local (LAN)
+# Laboratorio 1: Diseño y segmentación segura de una red LAN
 
-## 📋 Descripción del Escenario
-Diseño de una arquitectura de red de área local (LAN) orientada a proteger los activos internos de una organización frente a amenazas externas e internas, aplicando principios de **defensa en profundidad** y **segmentación de red** (práctica desarrollada en el Certificado Profesional de Ciberseguridad de Google).
+## Objetivo y contexto
 
-## 🗺️ Topología de Red Implementada
+Este ejercicio académico del Certificado Profesional de Ciberseguridad de Google consiste en proponer una arquitectura de red de área local (LAN) que reduzca la exposición de los equipos internos y aplique los principios de defensa en profundidad y mínimo privilegio.
+
+**Alcance:** se documenta una propuesta de diseño; no se afirma que la infraestructura haya sido desplegada o probada en una red de producción.
+
+## Diagrama de referencia
 
 ![Topología de Red LAN](Topologia-red-lan.PNG)
 
-## 🔒 Controles y Arquitectura de Seguridad Aplicados
+## Propuesta de arquitectura
 
-1. **Defensa en Profundidad (Doble Capa de Firewall):**
-   * **Firewall Perimetral:** Ubicado entre Internet y el Router principal para filtrar el tráfico entrante/saliente no autorizado antes de que alcance la infraestructura interna.
-   * **Firewall Interno:** Situado entre el Router y el Switch para inspeccionar y restringir el tráfico que ingresa hacia los equipos de los usuarios finales.
-2. **Aislamiento de Servicios Críticos:**
-   * El **Servidor** está conectado directamente al Router en una zona intermedia entre ambos firewalls, permitiendo gestionar las peticiones de red sin exponer directamente los dispositivos internos en caso de compromiso.
-3. **Segmentación por Tipo de Acceso:**
-   * **Red Cableada (Switch):** Conecta las estaciones de trabajo principales mediante enlaces físicos controlados.
-   * **Red Inalámbrica (Wireless Access Point):** Aislada del núcleo cableado para gestionar los dispositivos móviles o portátiles con políticas de cifrado dedicadas (WPA2/WPA3).
+La topología del ejercicio contempla conexiones a Internet, router, firewalls, switch, punto de acceso inalámbrico y un servidor. La ubicación de cada dispositivo debe acompañarse de reglas explícitas: conectar un servidor al router, por sí solo, no garantiza que esté aislado ni que se encuentre en una DMZ.
 
-## 💡 Recomendaciones Adicionales de Endurecimiento (Hardening)
-* Configurar listas de control de acceso (ACL) estrictas en ambos firewalls bajo el **principio de menor privilegio**, cerrando todos los puertos innecesarios.
-* Implementar **VLANs** en el Switch para separar el tráfico administrativo del tráfico de usuarios e invitados.
-* Habilitar cifrado **WPA3** y autenticación robusta en el punto de acceso inalámbrico.
+### Controles considerados
+
+1. **Filtrado perimetral:** colocar un firewall entre la conexión externa y la red de la organización. Definir reglas de entrada y salida según los servicios necesarios, con denegación por defecto.
+2. **Separación de redes:** utilizar VLAN y reglas de enrutamiento/ACL para separar estaciones de trabajo, administración, invitados y servidores.
+3. **Zona para servicios públicos:** si el servidor debe recibir conexiones desde Internet, ubicarlo en una DMZ o segmento dedicado. Permitir únicamente los flujos requeridos entre Internet, DMZ y red interna.
+4. **Red inalámbrica:** configurar WPA2-AES o, preferiblemente cuando los equipos lo soporten, WPA3. Mantener la red de invitados separada de los recursos internos.
+5. **Administración segura:** restringir el acceso administrativo a equipos y cuentas autorizados, usar autenticación robusta y registrar los eventos relevantes.
+
+## Recomendaciones de endurecimiento
+
+- Mantener firmware y sistemas actualizados.
+- Revisar periódicamente reglas de firewall y ACL, eliminando permisos innecesarios.
+- Aplicar el principio de mínimo privilegio a usuarios, dispositivos y servicios.
+- Centralizar y revisar registros para facilitar la detección de actividad inusual.
+- Documentar el flujo permitido entre cada segmento y validar la configuración antes de ponerla en producción.
+
+## Aprendizaje
+
+El ejercicio permite relacionar la segmentación, la defensa en profundidad y el filtrado de tráfico con el diseño de una LAN más segura. Una arquitectura es tan efectiva como las reglas que controlan las comunicaciones entre sus zonas.
 
 ---
 
-[← Volver al Portafolio Principal](./README.md)
+[← Volver al portafolio principal](./README.md)
