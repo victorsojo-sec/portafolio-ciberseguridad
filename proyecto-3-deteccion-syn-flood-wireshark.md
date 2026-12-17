@@ -1,52 +1,48 @@
-# 🛡️ Análisis de Tráfico de Red: Detección de Ataque TCP SYN Flood en Wireshark
+# Laboratorio 3: Análisis de tráfico TCP y posible SYN Flood con Wireshark
 
-## 📌 Contexto del Escenario (El Problema)
-Los usuarios de un sitio web comenzaron a experimentar errores de tiempo de espera agotado (*HTTP 504 Gateway Time-out*) al intentar cargar la página `/sales.html` en el servidor `192.0.2.1` (puerto `443`). Se analizó una captura de tráfico de red en Wireshark para identificar la causa de la interrupción.
+## Contexto del ejercicio
 
----
+En el escenario académico se revisa una captura de tráfico asociada a reportes de errores de tiempo de espera al acceder a una página web. El ejercicio propone investigar si existe un patrón compatible con una inundación TCP SYN.
 
-## 🔍 Hallazgos del Análisis de Paquetes
+Las direcciones IP que comienzan por `192.0.2.0/24`, `198.51.100.0/24` y `203.0.113.0/24` pertenecen a rangos reservados para documentación (TEST-NET); no identifican por sí mismas sistemas públicos reales.
 
-### 1. Identificación del Ataque y Causa Raíz
-* **Tipo de ataque:** Inundación TCP SYN (*SYN Flood* / Denegación de Servicio).
-* **IP de origen maliciosa:** `203.0.113.0` (puerto origen `54770`).
-* **Servidor afectado:** `192.0.2.1` (puerto destino `443`).
-* **Evidencia en los registros:** A partir del segundo `3.39`, la IP `203.0.113.0` envió una ráfaga masiva de **140 paquetes `[SYN]`** repetitivos sin completar el saludo de tres vías.
+## Conceptos revisados
 
-### 2. Funcionamiento Técnico de la Interrupción
-Para establecer una conexión normal mediante el protocolo TCP, el cliente y el servidor realizan un saludo de tres vías:
-1. **SYN:** El cliente envía un paquete `SYN` al servidor para solicitar el inicio de la conexión y sincronizar los números de secuencia iniciales.
-2. **SYN-ACK:** El servidor responde con un paquete `SYN-ACK` confirmando la recepción (`ACK`) y enviando su propio número de secuencia (`SYN`).
-3. **ACK:** El cliente envía el paquete final `ACK` para confirmar la recepción, dejando la conexión establecida.
+Una conexión TCP suele comenzar con el saludo de tres vías:
 
-**Impacto del ataque:**
-Al recibir cientos de solicitudes `SYN` desde `203.0.113.0` que nunca devuelven el paquete final `ACK`, el servidor mantiene abiertas múltiples conexiones incompletas (*semiabiertas*) en memoria hasta agotar su cola de conexiones disponibles.
+1. **SYN:** el cliente solicita iniciar una conexión.
+2. **SYN-ACK:** el servidor responde.
+3. **ACK:** el cliente confirma y la conexión queda establecida.
 
-### 3. Evidencia de Impacto en Usuarios Legítimos
-* **Tráfico normal previo:** Clientes legítimos como `198.51.100.23` y `198.51.100.14` completaban el saludo de tres vías y recibían respuestas `HTTP/1.1 200 OK`.
-* **Degradación del servicio:** Una vez saturada la cola del servidor por la inundación `SYN`, las peticiones de usuarios legítimos posteriores (`198.51.100.5`, `.16`, `.7`, `.22`, `.9`) fueron rechazadas mediante paquetes **`[RST, ACK]`** o fallaron con errores **`HTTP/1.1 504 Gateway Time-out`**.
+Una cantidad inusual de solicitudes SYN que no completan el intercambio puede ser indicio de un SYN Flood. Sin embargo, el patrón también puede tener otras causas y debe analizarse en contexto.
 
-### 📊 Muestra del Registro de Paquetes Capturados
+## Observaciones de la captura de laboratorio
 
-| Estado | No. | Tiempo (s) | IP Origen | IP Destino | Protocolo | Información del Paquete |
-| :--- | :---: | :---: | :--- | :--- | :---: | :--- |
-| 🟢 Normal | 47 | 3.144521 | `198.51.100.23` | `192.0.2.1` | TCP | `42584 -> 443 [SYN] Seq=0` |
-| 🟢 Normal | 48 | 3.195755 | `192.0.2.1` | `198.51.100.23` | TCP | `443 -> 42584 [SYN, ACK] Seq=0` |
-| 🟢 Normal | 49 | 3.246989 | `198.51.100.23` | `192.0.2.1` | TCP | `42584 -> 443 [ACK] Seq=1` |
-| 🟢 Normal | 50 | 3.298223 | `198.51.100.23` | `192.0.2.1` | HTTP | `GET /sales.html HTTP/1.1` |
-| 🟢 Normal | 51 | 3.349457 | `192.0.2.1` | `198.51.100.23` | HTTP | `HTTP/1.1 200 OK (text/html)` |
-| 🔴 Ataque | 52 | 3.390692 | `203.0.113.0` | `192.0.2.1` | TCP | `54770 -> 443 [SYN] Seq=0` *(Inicio de ráfaga de 140 SYN)* |
-| 🔴 Ataque | 57 | 3.664863 | `203.0.113.0` | `192.0.2.1` | TCP | `54770 -> 443 [SYN] Seq=0` |
-| 🟡 Fallo | 73 | 6.230548 | `192.0.2.1` | `198.51.100.16` | TCP | `443 -> 32641 [RST, ACK] Seq=0` |
-| 🟡 Fallo | 77 | 7.330577 | `192.0.2.1` | `198.51.100.5` | HTTP | `HTTP/1.1 504 Gateway Time-out` |
+La actividad describe tráfico TCP hacia el puerto 443 del servidor de ejemplo `192.0.2.1` y una secuencia repetitiva de paquetes SYN desde `203.0.113.0`. También se muestran conexiones de ejemplo que completan el saludo TCP y solicitudes web asociadas a respuestas satisfactorias o errores de tiempo de espera.
 
----
+| Elemento observado | Interpretación prudente |
+| :--- | :--- |
+| Solicitudes SYN repetidas | Patrón que merece investigación; no confirma por sí solo un ataque. |
+| Ausencia de ACK final en algunos flujos | Puede indicar conexiones incompletas; se debe verificar la secuencia completa y posibles retransmisiones. |
+| Respuestas RST, ACK | Indican que una conexión fue reiniciada o rechazada; no demuestran por sí solas saturación. |
+| Error HTTP 504 | Señala que una puerta de enlace o proxy no recibió una respuesta a tiempo; no demuestra que la causa sea un SYN Flood. |
 
-## 🛡️ Recomendaciones de Mitigación
-* **Activar SYN Cookies:** Permitir que el servidor gestione solicitudes `SYN` sin reservar recursos de memoria hasta que el cliente complete el tercer paso (`ACK`).
-* **Limitación de tasa en el cortafuegos:** Configurar reglas en el firewall para bloquear o restringir direcciones IP que envíen un número excesivo de paquetes `SYN` por segundo.
-* **Ajuste de tiempos de espera (*SYN Backlog*):** Reducir el tiempo que el servidor mantiene en espera una conexión semiabierta antes de descartarla.
+La cantidad de paquetes observados, incluso si la actividad menciona 140 SYN, no demuestra por sí sola que se haya agotado la cola SYN ni que eso haya causado los errores 504. Para sostener esa conclusión harían falta métricas del servidor, estado de la cola de conexiones, secuencias completas y correlación temporal con los errores.
+
+Además, al estar indicado el puerto 443, no debe describirse el contenido de la sesión como HTTP en claro sin comprobar primero si existe TLS y qué información permite ver la captura.
+
+## Recomendaciones de investigación y mitigación
+
+- Examinar flujos TCP completos, retransmisiones y proporción de conexiones que no completan el saludo.
+- Correlacionar la captura con métricas del servidor, balanceador y firewall.
+- Considerar SYN cookies y ajustes de la cola/backlog según la plataforma y las pruebas.
+- Aplicar límites de tasa y filtrado con cuidado para no afectar a clientes legítimos.
+- Documentar la línea de tiempo y conservar la captura original para análisis reproducible.
+
+## Aprendizaje
+
+Este laboratorio permite practicar la lectura del saludo TCP y reconocer indicadores que pueden justificar una investigación. Una conclusión de incidente debe apoyarse en varias fuentes de evidencia y distinguir claramente entre observación, hipótesis y causa confirmada.
 
 ---
 
-[← Volver al Portafolio Principal](./README.md)
+[← Volver al portafolio principal](./README.md)
