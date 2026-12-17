@@ -1,27 +1,32 @@
 # 🛡️ Portafolio de Ciberseguridad | Victor Sojo
 
-¡Hola! Soy **Victor Sojo**, aspirante a **Analista SOC Tier 1 / Analista de Ciberseguridad Junior** en formación continua. Actualmente curso el **Certificado Profesional de Ciberseguridad de Google** en Coursera, enfocado en defensa de redes, análisis de tráfico, administración en Linux y gestión de riesgos.
+¡Hola! Soy **Victor Sojo**, aspirante a **Analista SOC Tier 1 / Analista de Ciberseguridad Junior**. Actualmente desarrollo mis conocimientos mediante el **Certificado Profesional de Ciberseguridad de Google** en Coursera y laboratorios prácticos de redes, Linux y análisis de seguridad.
+
+Este portafolio reúne ejercicios académicos guiados que he documentado para demostrar mi proceso de aprendizaje. Los escenarios y datos de los laboratorios son simulados; no representan experiencia laboral ni incidentes reales investigados por mí.
 
 ---
 
-### 🛠️ Habilidades y Herramientas en Práctica
-* **Redes y Protocolos:** TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP, segmentación LAN y seguridad inalámbrica (WPA2/WPA3).
-* **Análisis de Tráfico y Monitoreo:** Wireshark, Linux `tcpdump`, inspección de paquetes y detección de anomalías (SYN Flood, ataques *on-path*).
-* **Sistemas Linux y Control de Acceso:** Línea de comandos Bash, auditoría de archivos (`ls -la`), gestión de permisos (`chmod`) y principio de mínimo privilegio.
-* **Marcos y Defensa:** Marco de Ciberseguridad NIST (CSF), endurecimiento de firewalls (*hardening*) y respuesta a incidentes.
+### 🛠️ Conocimientos y herramientas practicados
+
+* **Redes:** fundamentos TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y conceptos de segmentación LAN.
+* **Análisis de tráfico:** Wireshark, `tcpdump`, lectura de paquetes y reconocimiento de patrones que pueden ser indicios de actividad anómala.
+* **Linux:** terminal Bash, inspección de archivos con `ls -l` y `ls -la`, y administración de permisos con `chmod`.
+* **Seguridad:** principio de mínimo privilegio, defensa en profundidad, conceptos de firewalls y fundamentos del marco NIST Cybersecurity Framework (CSF).
+* **Documentación:** descripción de escenarios, análisis de evidencias de laboratorio y formulación de recomendaciones de mitigación.
 
 ---
 
-### 📂 Proyectos y Laboratorios Documentados
+### 📂 Proyectos y laboratorios académicos
 
-1. **[Diseño y Segmentación Segura de una Red LAN](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/991d0436e85ccd6b0c54ca7b18e7b45921034615/proyecto-1-dise%C3%B1o-red-lan.md)** – Arquitectura con doble firewall, aislamiento de servidor y separación de acceso cableado/inalámbrico.
-2. **[Análisis de Incidente DoS (ICMP Flood) bajo el Marco NIST](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/3bdedfbe0bb11fbc50c95675c3d5ef45e0f8515b/proyecto-2-analisis-incidente-dos-nist.md)** – Investigación de causa raíz, endurecimiento de reglas de firewall y plan de respuesta a incidentes.
-3. **[Detección de Ataque TCP SYN Flood en Wireshark](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/772102fc8e2353f642af9d3c1f0e1900d8f4cc56/proyecto-3-deteccion-syn-flood-wireshark.md)** – Análisis de captura de paquetes, identificación de IP maliciosa, diagnóstico de errores HTTP 504 y medidas de mitigación.
-4. **[Detección de Tráfico HTTP sin Cifrar y Ataque On-Path con tcpdump](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/b3b953d9b30291a0449fb2b2d9a8688df9bf3aea/proyecto-4-analisis-trafico-http-on-path-tcpdump.md)** – Análisis de captura `tcpdump`, reconstrucción de consultas DNS, diagnóstico de exposición en puerto 80 y controles de mitigación.
-5. **[Gestión y Auditoría de Permisos en Linux (`chmod` / `ls -la`)](https://github.com/victorsojo-sec/portafolio-ciberseguridad/blob/bd3d2cae9eaee1eacc85a59381a04fd5e9ee5069/proyecto-5-permisos-archivos-linux..md)** – Control de acceso basado en el principio de mínimo privilegio sobre archivos regulares, ocultos y directorios.
+1. **[Diseño y segmentación segura de una red LAN](./proyecto-1-dise%C3%B1o-red-lan.md)** — Propuesta de arquitectura de red con controles perimetrales, separación de segmentos y recomendaciones de aislamiento.
+2. **[Análisis de un escenario DoS (ICMP Flood) con el marco NIST](./proyecto-2-analisis-incidente-dos-nist.md)** — Ejercicio de análisis y organización de medidas de respuesta usando las funciones del NIST CSF.
+3. **[Análisis de tráfico TCP y posible SYN Flood con Wireshark](./proyecto-3-deteccion-syn-flood-wireshark.md)** — Revisión de una captura de laboratorio, identificación de patrones SYN y evaluación prudente de posibles efectos.
+4. **[Análisis de tráfico HTTP y riesgo On-Path con tcpdump](./proyecto-4-analisis-trafico-http-on-path-tcpdump.md)** — Inspección de tráfico web sin cifrar y análisis del riesgo de interceptación o manipulación.
+5. **[Auditoría de permisos de archivos y directorios en Linux](./proyecto-5-permisos-archivos-linux..md)** — Práctica de `ls` y `chmod` aplicando el principio de mínimo privilegio.
 
 ---
 
 ### 📫 Contacto
+
 * **LinkedIn:** [linkedin.com/in/victor-sojo-0915b834b](https://www.linkedin.com/in/victor-sojo-0915b834b/)
 * **Correo:** [victorsojo700@gmail.com](mailto:victorsojo700@gmail.com)
