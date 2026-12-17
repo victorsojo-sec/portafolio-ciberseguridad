@@ -1,51 +1,51 @@
-# 🛡️ Análisis de Incidente de Seguridad: Ataque DoS (Inundación ICMP) bajo el Marco NIST
+# Laboratorio 2: Análisis de un escenario DoS (ICMP Flood) con el marco NIST
 
-## 📌 Contexto del Escenario (El Problema)
-Una empresa multimedia que ofrece servicios de diseño web, diseño gráfico y soluciones de marketing digital sufrió un ataque de Denegación de Servicio (DoS) que comprometió la disponibilidad de su red interna durante **dos horas**.
+## Contexto del ejercicio
 
-Durante el incidente:
-* Los servicios de red dejaron de responder repentinamente debido a una avalancha masiva de paquetes ICMP entrantes (*ICMP Flood*).
-* El tráfico legítimo de la red interna quedó bloqueado y sin acceso a los recursos.
-* La investigación posterior reveló que el atacante aprovechó un **cortafuegos (firewall) perimetral sin reglas configuradas** para inundar la red con solicitudes *ping* (ICMP).
+Este documento describe un escenario académico simulado de denegación de servicio (DoS) por una supuesta inundación de paquetes ICMP. El caso plantea una interrupción de disponibilidad y un firewall perimetral con reglas insuficientes.
 
----
+**Alcance:** es un análisis de un escenario proporcionado en una actividad formativa; no corresponde a un incidente real atendido por mí ni a una investigación forense propia.
 
-## 📋 Resumen Ejecutivo de la Respuesta
-El equipo de gestión de incidentes contuvo la emergencia bloqueando los paquetes ICMP entrantes, desconectando temporalmente los servicios no críticos y restableciendo la operatividad de los sistemas esenciales. Posteriormente, se aplicaron controles de endurecimiento y monitoreo para evitar la recurrencia del ataque.
+## Resumen del escenario
 
----
+La situación propuesta describe pérdida de disponibilidad de servicios de red y un volumen inusual de solicitudes ICMP. La hipótesis del ejercicio es que una política perimetral inadecuada permitió tráfico excesivo.
 
-## 🔍 Análisis Técnico bajo el Marco NIST (CSF)
+Para confirmar un incidente real se necesitarían, entre otros elementos, registros del firewall, métricas de ancho de banda y utilización de recursos, capturas de paquetes, línea de tiempo y comparación con una línea base normal.
+
+## Análisis organizado según NIST CSF 1.1
 
 ### 1. Identificar
-* **Vector de ataque:** Inundación de solicitudes *ping* (paquetes ICMP entrantes) desde el exterior hacia la red interna.
-* **Causa raíz / Vulnerabilidad:** Cortafuegos (firewall) perimetral sin reglas de filtrado ni limitación de tráfico ICMP.
-* **Impacto operativo:** Saturación del ancho de banda e indisponibilidad total de los servicios internos durante 2 horas.
+- Identificar los activos y servicios afectados.
+- Determinar el alcance y la duración a partir de registros verificables.
+- Revisar las reglas del firewall y la exposición de servicios ICMP.
+- Tratar el ICMP Flood como hipótesis del escenario hasta corroborarlo con evidencias.
 
 ### 2. Proteger
-Para cerrar la vulnerabilidad y endurecer el perímetro de red, se implementaron los siguientes controles preventivos:
-* **Limitación de tasa (*Rate Limiting*):** Regla en el cortafuegos para restringir el volumen máximo de paquetes ICMP entrantes por segundo.
-* **Filtrado anti-spoofing:** Verificación de la dirección IP de origen en el cortafuegos para descartar paquetes ICMP con direcciones falsificadas.
-* **Prevención de intrusiones (IPS):** Configuración de reglas para filtrar y bloquear automáticamente tráfico ICMP con firmas sospechosas.
+- Aplicar reglas de firewall restrictivas y documentadas.
+- Limitar la tasa de tráfico ICMP cuando sea apropiado para la operación.
+- Aplicar filtrado de origen y medidas anti-spoofing compatibles con la infraestructura.
+- Mantener los sistemas actualizados y reducir servicios expuestos innecesariamente.
 
 ### 3. Detectar
-Para reducir el tiempo de detección ante futuros eventos anómalos:
-* **Monitoreo continuo:** Despliegue de software de supervisión de red para identificar patrones de tráfico anómalos respecto a la línea base.
-* **Detección de intrusiones (IDS) y SIEM:** Correlación de registros (*logs*) y alertas tempranas para notificar al equipo de seguridad ante picos inusuales de tráfico.
+- Establecer una línea base del tráfico normal.
+- Supervisar picos de paquetes, ancho de banda, latencia y disponibilidad.
+- Correlacionar alertas con registros de firewall, IDS/IPS y herramientas SIEM, si están disponibles.
 
 ### 4. Responder
-* **Contención inmediata:** Bloqueo del tráfico ICMP entrante en el perímetro y aislamiento temporal de servicios de red no críticos.
-* **Gestión y documentación:** Notificación a la alta gerencia sobre el incidente, actualización del cuaderno de estrategias (*playbook*) de respuesta ante ataques DoS y capacitación al equipo técnico.
+- Validar la alerta y determinar qué servicios están afectados.
+- Aplicar medidas de contención proporcionales, evitando bloquear tráfico legítimo sin evaluación.
+- Escalar el caso según el procedimiento de respuesta y conservar registros relevantes.
+- Documentar decisiones, evidencias y comunicaciones.
 
 ### 5. Recuperar
-* **Restauración de servicios:** Restablecimiento escalonado de los servicios de red críticos una vez mitigado el ataque y aseguradas las reglas del cortafuegos.
-* **Verificación:** Comprobación del flujo normal de comunicaciones internas para garantizar la continuidad operativa.
+- Restaurar los servicios de forma controlada una vez mitigada la causa.
+- Comprobar disponibilidad y funcionamiento desde distintas ubicaciones o segmentos.
+- Vigilar posibles recurrencias y documentar lecciones aprendidas.
+
+## Conclusión
+
+El ejercicio muestra cómo organizar el análisis y la respuesta ante un posible DoS usando las cinco funciones de NIST CSF 1.1: Identificar, Proteger, Detectar, Responder y Recuperar. Las medidas descritas son recomendaciones para el escenario, no acciones ejecutadas en una red real.
 
 ---
 
-## 💡 Lecciones Aprendidas
-Un cortafuegos perimetral sin una línea base de endurecimiento (*hardening*) expone la disponibilidad de toda la red ante ataques volumétricos básicos. Combinar reglas restrictivas de filtrado, monitoreo continuo de registros y un *playbook* actualizado permite contener incidentes de denegación de servicio en minutos.
-
----
-
-[← Volver al Portafolio Principal](./README.md)
+[← Volver al portafolio principal](./README.md)
