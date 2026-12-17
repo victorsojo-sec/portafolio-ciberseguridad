@@ -1,39 +1,46 @@
-# 🛡️ Análisis de Tráfico de Red: Detección de Tráfico HTTP sin Cifrar y Riesgo de Ataque *On-Path* (`tcpdump`)
+# Laboratorio 4: Análisis de tráfico HTTP y riesgo On-Path con tcpdump
 
-## 📌 Contexto del Escenario (El Problema)
-Durante una revisión de tráfico de red en un equipo cliente (`your.machine`), se analizó una captura de paquetes generada con `tcpdump` tras detectarse un volumen inusual de tráfico web saliente y redirecciones sospechosas hacia dominios externos.
+## Contexto del ejercicio
+
+Este laboratorio académico utiliza una captura de tráfico para practicar la identificación de consultas DNS y conexiones HTTP. El escenario plantea actividad web hacia dominios de ejemplo y permite discutir los riesgos de transmitir información sin cifrado.
+
+Los rangos IP `192.0.2.0/24` y `203.0.113.0/24` están reservados para documentación (TEST-NET); no deben interpretarse como direcciones públicas maliciosas reales.
+
+## Protocolos y conceptos
+
+- **DNS:** permite resolver nombres de dominio a direcciones IP.
+- **TCP:** proporciona el transporte orientado a conexión.
+- **HTTP:** cuando se utiliza sin TLS, transmite los datos de aplicación sin cifrado.
+- **HTTPS:** protege la comunicación HTTP mediante TLS, aportando confidencialidad e integridad en tránsito.
+
+## Observaciones del escenario
+
+La actividad describe consultas DNS para `yummyrecipesforme.com` y `greatrecipesforme.com`, seguidas de conexiones TCP y solicitudes `GET` hacia el puerto 80.
+
+| Observación | Qué permite concluir |
+| :--- | :--- |
+| Consulta DNS tipo A | El cliente solicitó la resolución del nombre consultado. |
+| Conexión TCP al puerto 80 | Se estableció o intentó establecer una conexión con un servicio HTTP convencional. |
+| Solicitud `GET` visible | Si el contenido HTTP aparece legible en la captura, la solicitud viajó sin cifrado TLS. |
+| Cambio de dominio | Es una observación que requiere contexto; por sí sola no prueba una redirección maliciosa ni un ataque On-Path. |
+
+Para confirmar una redirección HTTP deben revisarse la respuesta del servidor y sus encabezados, por ejemplo un código 301 o 302 junto con el encabezado `Location`. Para atribuir una manipulación a un actor On-Path se necesitarían evidencias adicionales, como diferencias entre respuestas esperadas y recibidas, registros del endpoint, DNS y puntos de captura comparables.
+
+Por tanto, el uso de HTTP sin cifrar representa un riesgo de exposición y manipulación en tránsito, pero la captura descrita no basta por sí sola para afirmar que ocurrió un ataque On-Path confirmado.
+
+## Medidas de mitigación recomendadas
+
+- Habilitar HTTPS con TLS correctamente configurado y redirigir HTTP a HTTPS cuando corresponda.
+- Activar HSTS en sitios compatibles para reducir conexiones futuras por HTTP.
+- Validar certificados y evitar advertencias de seguridad en el navegador.
+- Proteger DNS y revisar resoluciones inesperadas con registros y herramientas de diagnóstico.
+- Usar MFA y contraseñas únicas como controles adicionales de seguridad de cuentas; estos controles no sustituyen el cifrado TLS.
+- Conservar capturas y registros relevantes para que una investigación pueda reconstruir los hechos.
+
+## Aprendizaje
+
+El laboratorio ayuda a distinguir entre una conexión HTTP sin cifrar, un posible riesgo On-Path y la evidencia necesaria para confirmar una manipulación. Separar hechos observados de hipótesis evita conclusiones más fuertes que los datos disponibles.
 
 ---
 
-## 🔍 Hallazgos Técnicos del Registro (`tcpdump`)
-
-### 1. Protocolos y Puertos Involucrados
-* **Protocolo principal:** `HTTP` (puerto `80`), protocolo de la capa de aplicación del modelo TCP/IP que transmite datos en texto plano (sin cifrar).
-* **Protocolos de soporte:** `TCP` en la capa de transporte y `DNS` (puerto `53`) para la resolución de nombres de dominio.
-* **Puertos observados:** Puerto `80` (servidor web HTTP), puerto `53` (servidor DNS `dns.google.domain`) y puertos efímeros del cliente `36086` y `56378`.
-
-### 2. Reconstrucción Cronológica del Incidente
-
-| Marca de Tiempo | Origen -> Destino | Protocolo / Puerto | Actividad Registrada |
-| :--- | :--- | :---: | :--- |
-| `14:18:32` | `your.machine:52444` -> `dns.google.domain` | DNS (`53`) | Consulta tipo `A` para `yummyrecipesforme.com` -> resuelve a **`203.0.113.22`**. |
-| `14:18:36` | `your.machine:36086` -> `yummyrecipesforme.com` | TCP / HTTP (`80`) | Saludo TCP (`[S]`, `[S.]`, `[.]`) y petición `HTTP: GET / HTTP/1.1` seguida de alto volumen de tráfico sin cifrar. |
-| `14:20:32` | `your.machine:52444` -> `dns.google.domain` | DNS (`53`) | Consulta tipo `A` para `greatrecipesforme.com` -> resuelve a **`192.0.2.17`**. |
-| `14:25:29` | `your.machine:56378` -> `greatrecipesforme.com` | TCP / HTTP (`80`) | Nueva conexión TCP y petición `HTTP: GET / HTTP/1.1` generando tráfico HTTP adicional sin cifrar. |
-
-### 3. Diagnóstico del Vector de Ataque
-Al utilizar **HTTP (puerto 80)** en lugar de **HTTPS (puerto 443)**, toda la comunicación entre el cliente y el servidor viajó sin cifrado. Esta falta de confidencialidad e integridad expuso la sesión a un **ataque en ruta (*on-path* / Man-in-the-Middle)**, permitiendo que un actor malicioso interceptara el tráfico en texto plano o redirigiera al usuario hacia el dominio no autorizado `greatrecipesforme.com`.
-
----
-
-## 🛡️ Medidas de Mitigación y Endurecimiento
-Para proteger la comunicación en tránsito y defender los accesos web contra ataques de fuerza bruta e interceptación:
-
-* **Cifrado obligatorio en tránsito:** Migrar el sitio web de `HTTP` (puerto `80`) a **`HTTPS` (puerto `443`)** mediante certificados TLS para cifrar credenciales y datos de sesión.
-* **Autenticación Multifactor (MFA):** Exigir un segundo factor de verificación para impedir el acceso no autorizado incluso si una contraseña resulta comprometida o adivinada.
-* **Políticas de contraseñas robustas:** Imponer longitud mínima, complejidad de caracteres, rotación periódica y prohibición de reutilización de claves.
-* **Protección contra fuerza bruta automatizada:** Configurar bloqueo temporal de cuentas tras múltiples intentos fallidos de inicio de sesión e implementar desafíos **CAPTCHA** para frenar bots.
-
----
-
-[← Volver al Portafolio Principal](./README.md)
+[← Volver al portafolio principal](./README.md)
