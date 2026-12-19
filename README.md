@@ -1,34 +1,63 @@
-# 🛡️ Portafolio de Ciberseguridad | Victor Sojo
+# Portafolio de Ciberseguridad | Victor Sojo
 
-¡Hola! Soy **Victor Sojo**, aspirante a **Analista SOC Tier 1 / Analista de Ciberseguridad Junior**. Actualmente desarrollo mis conocimientos mediante el **Certificado Profesional de Ciberseguridad de Google** en Coursera y laboratorios prácticos de redes, Linux, SQL y análisis de seguridad.
+**Aspirante a Analista SOC Tier 1 / Analista de Ciberseguridad Junior**
 
-Este portafolio reúne ejercicios académicos guiados que he documentado para demostrar mi proceso de aprendizaje. Los escenarios y datos de los laboratorios son simulados; no representan experiencia laboral ni incidentes reales investigados por mí.
+Estoy desarrollando mis conocimientos en ciberseguridad mediante el **Certificado Profesional de Ciberseguridad de Google en Coursera** y laboratorios académicos de redes, análisis de tráfico, Linux y SQL.
 
----
-
-### 🛠️ Conocimientos y herramientas practicados
-
-* **Redes:** fundamentos TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y conceptos de segmentación LAN.
-* **Análisis de tráfico:** Wireshark, `tcpdump`, lectura de paquetes y reconocimiento de patrones que pueden ser indicios de actividad anómala.
-* **Linux:** terminal Bash, inspección de archivos con `ls -l` y `ls -la`, y administración de permisos con `chmod`.
-* **SQL:** consultas en bases de datos relacionales con `SELECT`, `FROM`, `WHERE`, operadores lógicos (`AND`, `OR`, `NOT`) y búsqueda por patrones con `LIKE` para análisis de registros.
-* **Seguridad:** principio de mínimo privilegio, defensa en profundidad, conceptos de firewalls y fundamentos del marco NIST Cybersecurity Framework (CSF).
-* **Documentación:** descripción de escenarios, análisis de evidencias de laboratorio y formulación de recomendaciones de mitigación.
+Este repositorio reúne prácticas y ejercicios de formación que he documentado para mostrar los conocimientos que estoy adquiriendo y cómo los aplico. **Los escenarios y datos utilizados son simulados o forman parte de actividades académicas guiadas; no representan experiencia laboral ni incidentes reales investigados por mí.**
 
 ---
 
-### 📂 Proyectos y laboratorios académicos
+## Perfil profesional
 
-1. **[Diseño y segmentación segura de una red LAN](./proyecto-1-dise%C3%B1o-red-lan.md)** — Propuesta de arquitectura de red con controles perimetrales, separación de segmentos y recomendaciones de aislamiento.
-2. **[Análisis de un escenario DoS (ICMP Flood) con el marco NIST](./proyecto-2-analisis-incidente-dos-nist.md)** — Ejercicio de análisis y organización de medidas de respuesta usando las funciones del NIST CSF.
-3. **[Análisis de tráfico TCP y posible SYN Flood con Wireshark](./proyecto-3-deteccion-syn-flood-wireshark.md)** — Revisión de una captura de laboratorio, identificación de patrones SYN y evaluación prudente de posibles efectos.
-4. **[Análisis de tráfico HTTP y riesgo On-Path con tcpdump](./proyecto-4-analisis-trafico-http-on-path-tcpdump.md)** — Inspección de tráfico web sin cifrar y análisis del riesgo de interceptación o manipulación.
-5. **[Auditoría de permisos de archivos y directorios en Linux](./proyecto-5-permisos-archivos-linux..md)** — Práctica de `ls` y `chmod` aplicando el principio de mínimo privilegio.
-6. **[Filtrado de registros de seguridad y empleados con SQL](./proyecto-6-filtros-consultas-sql.md)** — Consultas con `WHERE`, `AND`, `OR`, `NOT` y `LIKE` sobre tablas simuladas para analizar intentos de inicio de sesión e inventario de equipos.
+Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente en una posición de **SOC Tier 1 o Analista Junior**. Me interesa continuar desarrollando habilidades de análisis, investigación de alertas, documentación y respuesta inicial ante posibles eventos de seguridad.
+
+## Conocimientos y herramientas practicados
+
+| Área | Conocimientos y herramientas |
+| --- | --- |
+| Redes | Fundamentos TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y segmentación LAN |
+| Análisis de tráfico | Wireshark, tcpdump, lectura de paquetes y reconocimiento de patrones anómalos |
+| Linux | Terminal Bash, inspección de archivos y administración de permisos con chmod |
+| SQL | SELECT, WHERE, AND, OR, NOT y LIKE para filtrar registros |
+| Seguridad | Principio de mínimo privilegio, defensa en profundidad, firewalls y NIST Cybersecurity Framework (CSF) |
+| Documentación | Descripción de escenarios, análisis de resultados y recomendaciones de mitigación |
+
+## Proyectos y laboratorios académicos
+
+### Redes y análisis de tráfico
+
+1. **[Diseño y segmentación segura de una red LAN](./proyecto-1-dise%C3%B1o-red-lan.md)**  
+   Propuesta de arquitectura LAN con segmentación, controles perimetrales y recomendaciones de aislamiento.
+
+2. **[Análisis de tráfico TCP y posible SYN Flood con Wireshark](./proyecto-3-deteccion-syn-flood-wireshark.md)**  
+   Revisión de una captura de laboratorio para identificar patrones TCP que podrían justificar una investigación adicional.
+
+3. **[Análisis de tráfico HTTP y riesgo On-Path con tcpdump](./proyecto-4-analisis-trafico-http-on-path-tcpdump.md)**  
+   Inspección de tráfico web y evaluación de los riesgos asociados a comunicaciones HTTP sin cifrar.
+
+### Análisis de seguridad y respuesta
+
+4. **[Análisis de un escenario DoS (ICMP Flood) con el marco NIST](./proyecto-2-analisis-incidente-dos-nist.md)**  
+   Organización de medidas de identificación, protección, detección, respuesta y recuperación para un escenario académico simulado.
+
+### Linux y consultas SQL
+
+5. **[Auditoría de permisos de archivos y directorios en Linux](./proyecto-5-permisos-archivos-linux..md)**  
+   Práctica de inspección y modificación de permisos con Bash y chmod, aplicando el principio de mínimo privilegio.
+
+6. **[Filtrado de registros de seguridad y empleados con SQL](./proyecto-6-filtros-consultas-sql.md)**  
+   Consultas SQL sobre tablas simuladas para filtrar intentos de inicio de sesión y registros de empleados.
+
+## Formación
+
+- **Certificado Profesional de Ciberseguridad de Google — Coursera:** en curso.
+
+## Contacto
+
+- **LinkedIn:** [linkedin.com/in/victor-sojo-0915b834b](https://www.linkedin.com/in/victor-sojo-0915b834b/)
+- **Correo:** [victorsojo700@gmail.com](mailto:victorsojo700@gmail.com)
 
 ---
 
-### 📫 Contacto
-
-* **LinkedIn:** [linkedin.com/in/victor-sojo-0915b834b](https://www.linkedin.com/in/victor-sojo-0915b834b/)
-* **Correo:** [victorsojo700@gmail.com](mailto:victorsojo700@gmail.com)
+*Este portafolio se actualiza a medida que avanzo en mi formación y desarrollo nuevas prácticas académicas.*
