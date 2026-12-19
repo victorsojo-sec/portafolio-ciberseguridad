@@ -1,4 +1,4 @@
-# Portafolio de Ciberseguridad | Victor Sojo
+# 🛡️ Portafolio de Ciberseguridad | Victor Sojo
 
 **Aspirante a Analista SOC Tier 1 / Analista de Ciberseguridad Junior**
 
@@ -8,11 +8,11 @@ Este repositorio reúne prácticas y ejercicios de formación que he documentado
 
 ---
 
-## Perfil profesional
+## 👨‍💻 Perfil profesional
 
 Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente en una posición de **SOC Tier 1 o Analista Junior**. Me interesa continuar desarrollando habilidades de análisis, investigación de alertas, documentación y respuesta inicial ante posibles eventos de seguridad.
 
-## Conocimientos y herramientas practicados
+## 🛠️ Conocimientos y herramientas practicados
 
 | Área | Conocimientos y herramientas |
 | --- | --- |
@@ -23,9 +23,9 @@ Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente e
 | Seguridad | Principio de mínimo privilegio, defensa en profundidad, firewalls y NIST Cybersecurity Framework (CSF) |
 | Documentación | Descripción de escenarios, análisis de resultados y recomendaciones de mitigación |
 
-## Proyectos y laboratorios académicos
+## 📂 Proyectos y laboratorios académicos
 
-### Redes y análisis de tráfico
+### 🌐 Redes y análisis de tráfico
 
 1. **[Diseño y segmentación segura de una red LAN](./proyecto-1-dise%C3%B1o-red-lan.md)**  
    Propuesta de arquitectura LAN con segmentación, controles perimetrales y recomendaciones de aislamiento.
@@ -36,12 +36,12 @@ Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente e
 3. **[Análisis de tráfico HTTP y riesgo On-Path con tcpdump](./proyecto-4-analisis-trafico-http-on-path-tcpdump.md)**  
    Inspección de tráfico web y evaluación de los riesgos asociados a comunicaciones HTTP sin cifrar.
 
-### Análisis de seguridad y respuesta
+### 🔎 Análisis de seguridad y respuesta
 
 4. **[Análisis de un escenario DoS (ICMP Flood) con el marco NIST](./proyecto-2-analisis-incidente-dos-nist.md)**  
    Organización de medidas de identificación, protección, detección, respuesta y recuperación para un escenario académico simulado.
 
-### Linux y consultas SQL
+### 💻 Linux y consultas SQL
 
 5. **[Auditoría de permisos de archivos y directorios en Linux](./proyecto-5-permisos-archivos-linux..md)**  
    Práctica de inspección y modificación de permisos con Bash y chmod, aplicando el principio de mínimo privilegio.
@@ -49,11 +49,11 @@ Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente e
 6. **[Filtrado de registros de seguridad y empleados con SQL](./proyecto-6-filtros-consultas-sql.md)**  
    Consultas SQL sobre tablas simuladas para filtrar intentos de inicio de sesión y registros de empleados.
 
-## Formación
+## 🎓 Formación
 
 - **Certificado Profesional de Ciberseguridad de Google — Coursera:** en curso.
 
-## Contacto
+## 📫 Contacto
 
 - **LinkedIn:** [linkedin.com/in/victor-sojo-0915b834b](https://www.linkedin.com/in/victor-sojo-0915b834b/)
 - **Correo:** [victorsojo700@gmail.com](mailto:victorsojo700@gmail.com)
