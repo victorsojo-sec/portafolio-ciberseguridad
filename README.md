@@ -16,22 +16,22 @@ Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente e
 
 | Área | Conocimientos y herramientas |
 | --- | --- |
-| Redes | Fundamentos TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y segmentación LAN |
-| Análisis de tráfico | Wireshark, tcpdump, lectura de paquetes y reconocimiento de patrones anómalos |
-| Linux | Terminal Bash, inspección de archivos y administración de permisos con chmod |
-| SQL | SELECT, WHERE, AND, OR, NOT y LIKE para filtrar registros |
-| Seguridad | Principio de mínimo privilegio, defensa en profundidad, firewalls y NIST Cybersecurity Framework (CSF) |
-| Documentación | Descripción de escenarios, análisis de resultados y recomendaciones de mitigación |
+| 🌐 Redes | Fundamentos TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y segmentación LAN |
+| 🔎 Análisis de tráfico | Wireshark, tcpdump, lectura de paquetes y reconocimiento de patrones que requieren investigación |
+| 💻 Linux | Terminal Bash, inspección de archivos y administración de permisos con chmod |
+| 🗄️ SQL | SELECT, WHERE, AND, OR, NOT y LIKE para filtrar registros |
+| 🔐 Seguridad | Mínimo privilegio, defensa en profundidad, firewalls y NIST Cybersecurity Framework (CSF) |
+| 📝 Documentación | Descripción de escenarios, análisis de observaciones y recomendaciones de mitigación |
 
 ## 📂 Proyectos y laboratorios académicos
 
 ### 🌐 Redes y análisis de tráfico
 
 1. **[Diseño y segmentación segura de una red LAN](./proyecto-1-dise%C3%B1o-red-lan.md)**  
-   Propuesta de arquitectura LAN con segmentación, controles perimetrales y recomendaciones de aislamiento.
+   Propuesta conceptual de arquitectura LAN con segmentación, controles perimetrales y recomendaciones de seguridad.
 
 2. **[Análisis de tráfico TCP y posible SYN Flood con Wireshark](./proyecto-3-deteccion-syn-flood-wireshark.md)**  
-   Revisión de una captura de laboratorio para identificar patrones TCP que podrían justificar una investigación adicional.
+   Revisión de un escenario de captura de laboratorio para identificar patrones TCP que podrían justificar una investigación adicional.
 
 3. **[Análisis de tráfico HTTP y riesgo On-Path con tcpdump](./proyecto-4-analisis-trafico-http-on-path-tcpdump.md)**  
    Inspección de tráfico web y evaluación de los riesgos asociados a comunicaciones HTTP sin cifrar.
