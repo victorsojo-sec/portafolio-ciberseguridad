@@ -43,7 +43,7 @@ Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente e
 
 ### 💻 Linux y consultas SQL
 
-5. **[Auditoría de permisos de archivos y directorios en Linux](./proyecto-5-permisos-archivos-linux..md)**  
+5. **[Auditoría de permisos de archivos y directorios en Linux](./proyecto-5-permisos-archivos-linux.md)**  
    Práctica de inspección y modificación de permisos con Bash y chmod, aplicando el principio de mínimo privilegio.
 
 6. **[Filtrado de registros de seguridad y empleados con SQL](./proyecto-6-filtros-consultas-sql.md)**  
