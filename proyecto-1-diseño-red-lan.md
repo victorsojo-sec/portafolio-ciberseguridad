@@ -1,39 +1,96 @@
-# Laboratorio 1: Diseño y segmentación segura de una red LAN
+# 🌐 Laboratorio 1: Diseño y segmentación segura de una red LAN
 
-## Objetivo y contexto
+🎓 **Tipo:** Laboratorio académico  
+📚 **Formación:** Certificado Profesional de Ciberseguridad de Google – Coursera  
+🔐 **Área:** Seguridad de redes
 
-Este ejercicio académico del Certificado Profesional de Ciberseguridad de Google consiste en proponer una arquitectura de red de área local (LAN) que reduzca la exposición de los equipos internos y aplique los principios de defensa en profundidad y mínimo privilegio.
+## 🎯 1. Objetivo
 
-**Alcance:** se documenta una propuesta de diseño; no se afirma que la infraestructura haya sido desplegada o probada en una red de producción.
+Proponer una arquitectura de red de área local (LAN) que permita reducir la exposición de los equipos internos mediante la aplicación de principios de seguridad como la defensa en profundidad, la segmentación de redes y el mínimo privilegio.
 
-## Diagrama de referencia
+## 📝 2. Descripción del escenario
 
-![Topología de Red LAN](Topologia-red-lan.PNG)
+Este ejercicio académico consiste en diseñar una propuesta de infraestructura LAN, identificando los principales componentes de una red y considerando diferentes controles de seguridad para proteger los dispositivos y recursos internos.
 
-## Propuesta de arquitectura
+La topología contempla los siguientes elementos:
 
-La topología del ejercicio contempla conexiones a Internet, router, firewalls, switch, punto de acceso inalámbrico y un servidor. La ubicación de cada dispositivo debe acompañarse de reglas explícitas: conectar un servidor al router, por sí solo, no garantiza que esté aislado ni que se encuentre en una DMZ.
+- 🌐 Conexión a Internet.
+- 📡 Router.
+- 🧱 Firewalls.
+- 🔀 Switch.
+- 📶 Punto de acceso inalámbrico (Access Point).
+- 🖥️ Servidor.
 
-### Controles considerados
+El propósito es comprender cómo se relacionan estos componentes y cómo pueden implementarse medidas de seguridad para reducir posibles riesgos.
 
-1. **Filtrado perimetral:** colocar un firewall entre la conexión externa y la red de la organización. Definir reglas de entrada y salida según los servicios necesarios, con denegación por defecto.
-2. **Separación de redes:** utilizar VLAN y reglas de enrutamiento/ACL para separar estaciones de trabajo, administración, invitados y servidores.
-3. **Zona para servicios públicos:** si el servidor debe recibir conexiones desde Internet, ubicarlo en una DMZ o segmento dedicado. Permitir únicamente los flujos requeridos entre Internet, DMZ y red interna.
-4. **Red inalámbrica:** configurar WPA2-AES o, preferiblemente cuando los equipos lo soporten, WPA3. Mantener la red de invitados separada de los recursos internos.
-5. **Administración segura:** restringir el acceso administrativo a equipos y cuentas autorizados, usar autenticación robusta y registrar los eventos relevantes.
+## 🗺️ 3. Diagrama de la arquitectura propuesta
 
-## Recomendaciones de endurecimiento
+El siguiente diagrama representa la topología de red utilizada como referencia para el ejercicio académico.
 
-- Mantener firmware y sistemas actualizados.
-- Revisar periódicamente reglas de firewall y ACL, eliminando permisos innecesarios.
-- Aplicar el principio de mínimo privilegio a usuarios, dispositivos y servicios.
-- Centralizar y revisar registros para facilitar la detección de actividad inusual.
-- Documentar el flujo permitido entre cada segmento y validar la configuración antes de ponerla en producción.
+![Topología de red LAN](Topologia-red-lan.PNG)
 
-## Aprendizaje
+## 🔐 4. Controles de seguridad considerados
 
-El ejercicio permite relacionar la segmentación, la defensa en profundidad y el filtrado de tráfico con el diseño de una LAN más segura. Una arquitectura es tan efectiva como las reglas que controlan las comunicaciones entre sus zonas.
+### 🧱 Filtrado perimetral
+
+- Utilizar firewalls para controlar el tráfico entrante y saliente.
+- Definir reglas de acceso según los servicios necesarios.
+- Aplicar una política de denegación por defecto, permitiendo únicamente las comunicaciones autorizadas.
+
+### 🔀 Segmentación de redes
+
+- Utilizar VLAN para separar diferentes áreas o tipos de dispositivos.
+- Aplicar reglas de enrutamiento y listas de control de acceso (ACL).
+- Mantener separados los equipos de administración, estaciones de trabajo, invitados y servidores.
+
+### 🛡️ Zona desmilitarizada (DMZ)
+
+- Considerar una DMZ o segmento dedicado para los servicios que necesiten recibir conexiones desde Internet.
+- Limitar las comunicaciones entre Internet, la DMZ y la red interna.
+- Permitir únicamente los flujos de tráfico necesarios.
+
+### 📶 Seguridad inalámbrica
+
+- Utilizar WPA2-AES o WPA3 cuando los dispositivos sean compatibles.
+- Mantener la red de invitados separada de los recursos internos.
+- Evitar configuraciones inalámbricas inseguras.
+
+### 🔑 Administración segura
+
+- Restringir el acceso administrativo a usuarios y equipos autorizados.
+- Utilizar mecanismos de autenticación robustos.
+- Registrar los eventos relevantes para facilitar la supervisión.
+
+## ⚙️ 5. Recomendaciones de seguridad
+
+- Mantener actualizados los sistemas operativos y el firmware de los dispositivos.
+- Revisar periódicamente las reglas de firewall y ACL.
+- Eliminar permisos y accesos innecesarios.
+- Aplicar el principio de mínimo privilegio.
+- Centralizar y revisar los registros de actividad.
+- Documentar las comunicaciones permitidas entre los diferentes segmentos.
+- Validar la configuración de seguridad antes de una posible implementación en producción.
+
+## 🧠 6. Conocimientos adquiridos
+
+- Diseño y arquitectura de redes LAN.
+- Componentes de infraestructura de red.
+- Seguridad perimetral y firewalls.
+- Segmentación mediante VLAN y listas de control de acceso (ACL).
+- Seguridad de redes inalámbricas.
+- Defensa en profundidad y principio de mínimo privilegio.
+- Fundamentos de DMZ.
+
+## 📌 7. Conclusión
+
+Este laboratorio permitió comprender la importancia de incorporar medidas de seguridad desde la etapa de diseño de una infraestructura de red.
+
+También permitió identificar cómo la segmentación, el filtrado de tráfico, los controles de acceso y la supervisión pueden contribuir a reducir los riesgos de seguridad.
+
+Uno de los principales aprendizajes fue entender que no basta con disponer de dispositivos de seguridad: también es necesario definir correctamente las reglas y las comunicaciones permitidas entre los diferentes segmentos de la red.
+
+**Nota:** Este proyecto corresponde a una actividad académica de formación realizada en Coursera. Se trata de una propuesta conceptual y no de una implementación real en una empresa o entorno de producción.
 
 ---
 
-[← Volver al portafolio principal](./README.md)
+[⬅️ Volver al portafolio principal](./README.md)
