@@ -1,6 +1,6 @@
 # 🛡️ Portafolio de Ciberseguridad | Victor Sojo
 
-¡Hola! Soy **Victor Sojo**, aspirante a **Analista SOC Tier 1 / Analista de Ciberseguridad Junior**. Actualmente desarrollo mis conocimientos mediante el **Certificado Profesional de Ciberseguridad de Google** en Coursera y laboratorios prácticos de redes, Linux y análisis de seguridad.
+¡Hola! Soy **Victor Sojo**, aspirante a **Analista SOC Tier 1 / Analista de Ciberseguridad Junior**. Actualmente desarrollo mis conocimientos mediante el **Certificado Profesional de Ciberseguridad de Google** en Coursera y laboratorios prácticos de redes, Linux, SQL y análisis de seguridad.
 
 Este portafolio reúne ejercicios académicos guiados que he documentado para demostrar mi proceso de aprendizaje. Los escenarios y datos de los laboratorios son simulados; no representan experiencia laboral ni incidentes reales investigados por mí.
 
@@ -11,6 +11,7 @@ Este portafolio reúne ejercicios académicos guiados que he documentado para de
 * **Redes:** fundamentos TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y conceptos de segmentación LAN.
 * **Análisis de tráfico:** Wireshark, `tcpdump`, lectura de paquetes y reconocimiento de patrones que pueden ser indicios de actividad anómala.
 * **Linux:** terminal Bash, inspección de archivos con `ls -l` y `ls -la`, y administración de permisos con `chmod`.
+* **SQL:** consultas en bases de datos relacionales con `SELECT`, `FROM`, `WHERE`, operadores lógicos (`AND`, `OR`, `NOT`) y búsqueda por patrones con `LIKE` para análisis de registros.
 * **Seguridad:** principio de mínimo privilegio, defensa en profundidad, conceptos de firewalls y fundamentos del marco NIST Cybersecurity Framework (CSF).
 * **Documentación:** descripción de escenarios, análisis de evidencias de laboratorio y formulación de recomendaciones de mitigación.
 
@@ -23,6 +24,7 @@ Este portafolio reúne ejercicios académicos guiados que he documentado para de
 3. **[Análisis de tráfico TCP y posible SYN Flood con Wireshark](./proyecto-3-deteccion-syn-flood-wireshark.md)** — Revisión de una captura de laboratorio, identificación de patrones SYN y evaluación prudente de posibles efectos.
 4. **[Análisis de tráfico HTTP y riesgo On-Path con tcpdump](./proyecto-4-analisis-trafico-http-on-path-tcpdump.md)** — Inspección de tráfico web sin cifrar y análisis del riesgo de interceptación o manipulación.
 5. **[Auditoría de permisos de archivos y directorios en Linux](./proyecto-5-permisos-archivos-linux..md)** — Práctica de `ls` y `chmod` aplicando el principio de mínimo privilegio.
+6. **[Filtrado de registros de seguridad y empleados con SQL](./proyecto-6-filtros-consultas-sql.md)** — Consultas con `WHERE`, `AND`, `OR`, `NOT` y `LIKE` sobre tablas simuladas para analizar intentos de inicio de sesión e inventario de equipos.
 
 ---
 
